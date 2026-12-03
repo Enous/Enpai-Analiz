@@ -32,59 +32,52 @@ ipcMain.handle('select-dirs', async () => {
     return result.filePaths[0];
 });
 
-ipcMain.handle('scan-files', async (event, srcPath) => {
-    try {
-        const files = await fs.readdir(srcPath);
-        const results = [];
-        for (const file of files) {
-            const fullPath = path.join(srcPath, file);
-            const stats = await fs.stat(fullPath);
-            if (stats.isFile()) {
-                results.push({
-                    name: file,
-                    size: (stats.size / (1024 * 1024)).toFixed(2) + ' MB',
-                    ext: path.extname(file).toLowerCase()
-                });
-            }
+ipcMain.handle('scan-files', async (_event, srcPath) => {
+    const files = await fs.readdir(srcPath);
+    const results = [];
+    for (const file of files) {
+        const stats = await fs.lstat(path.join(srcPath, file));
+        if (stats.isFile()) {
+            results.push({
+                name: file,
+                size: (stats.size / (1024 * 1024)).toFixed(2) + ' MB',
+                category: getCategory(path.extname(file).toLowerCase(), file)
+            });
         }
-        return results;
-    } catch (err) {
-        return [];
     }
+    return results;
 });
 
-ipcMain.on('process-files', async (event, { files, src, dst, op }) => {
-    let count = 0;
-    let lastPercent = -1;
+ipcMain.handle('process-files', async (event, { files, src, dst, op }) => {
+    const failures = [];
+    let completed = 0;
+    if (!['copy', 'move'].includes(op)) throw new Error('Geçersiz işlem.');
     const baseTargetDir = path.join(dst, 'Enpai-Dev Analiz');
-    await fs.ensureDir(baseTargetDir);
-
     for (const file of files) {
-        const category = getCategory(file.ext, file.name);
-        const targetDir = path.join(baseTargetDir, category);
-        await fs.ensureDir(targetDir);
-        
-        const srcFile = path.join(src, file.name);
-        const dstFile = path.join(targetDir, file.name);
-
         try {
-            if (op === 'move') {
-                await fs.move(srcFile, dstFile, { overwrite: false });
-            } else {
-                await fs.copy(srcFile, dstFile);
+            const name = file.name;
+            if (!name || path.basename(name) !== name || name === '.' || name === '..') {
+                throw new Error('Geçersiz dosya adı.');
             }
-        } catch (e) {
-            console.error(e);
+            const source = path.join(src, name);
+            if (!(await fs.lstat(source)).isFile()) throw new Error('Kaynak artık normal bir dosya değil.');
+            const category = getCategory(path.extname(name).toLowerCase(), name);
+            const targetDir = path.join(baseTargetDir, category);
+            await fs.ensureDir(targetDir);
+            const target = path.join(targetDir, name);
+            if (op === 'move') {
+                await fs.move(source, target, { overwrite: false });
+            } else {
+                await fs.copyFile(source, target, fs.constants.COPYFILE_EXCL);
+            }
+            completed++;
+        } catch (error) {
+            const collision = error.code === 'EEXIST' || error.message === 'dest already exists.';
+            failures.push(`${file.name}: ${collision ? 'Hedefte aynı adlı dosya var.' : error.message}`);
         }
-        
-        count++;
-        const percent = Math.floor((count / files.length) * 100);
-        if (percent !== lastPercent) {
-            lastPercent = percent;
-            event.reply('progress', (count / files.length));
-        }
+        event.sender.send('progress', (completed + failures.length) / files.length);
     }
-    event.reply('done');
+    return { completed, failures };
 });
 
 const CATEGORIES = {
