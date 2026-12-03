@@ -11,7 +11,6 @@
 - 🌌 **Sade Tasarım:** Koyu renkli, göz yormayan basit bir arayüzü var. Arka planda da ufak bir kar efekti ekledim.
 - 📂 **Hızlı Düzenleme:** İstediğin klasörü seçiyorsun, içindeki dosyaları (oyun, kod, medya vb. diye) otomatik ayırıyor.
 - 🚀 **Taşıma ve Kopyalama:** Dosyaları ister tamamen başka bir yere taşıyabiliyor, istersen de sadece kopyalarını alabiliyorsun.
-- ⚡ **Takılmadan Çalışıyor:** Electron.js kullandığım için arka planda binlerce dosya varken bile çökmüyor veya takılmıyor.
 
 ## 🚧 Nasıl Yaptım? (Geliştirme Aşamaları)
 
@@ -27,14 +26,28 @@
    ```bash
    git clone https://github.com/Enous/Enpai-Analiz.git
    ```
-2. Bağımlılıkları kurun:
+2. Proje klasörüne girip bağımlılıkları kurun:
    ```bash
+   cd Enpai-Analiz
    npm install
    ```
 3. Uygulamayı başlatın:
    ```bash
    npm start
    ```
+
+## Kullanım
+
+Windows’ta ilk kurulum için `kurulum.bat`, açmak için `run.bat` dosyasını da kullanabilirsiniz. Node.js ve npm gerekir.
+
+1. **Kaynak → Seç** ile düzenleyeceğiniz klasörü seçin. Uygulama bu klasörün doğrudan içindeki dosyaları tarar.
+2. **Hedef → Seç** ile çıktı klasörünü seçin. Örneğin hedef Masaüstü ise PDF dosyaları `Masaüstü/Enpai-Dev Analiz/Belgeler` altına gider.
+3. **Kopyala** dosyaların birer kopyasını çıkarır. **Taşı** başarılı işlemlerde dosyaları kaynaktan hedefe alır.
+4. **Dosyaları Analiz Et** ile kategorileri görün, ardından **Onayla ve Başlat** düğmesine basın.
+
+Hedefte aynı adlı bir dosya varsa mevcut dosya korunur. İşlem sonunda tamamlanan ve işlenemeyen dosyaların sayısı gösterilir.
+
+[Kullanım kılavuzu](Kullanim_Kilavuzu.txt) · [Gereksinimler](Gereksinimler.txt) · [Arayüz ekran görüntüsü](assets/showcase.png) · [Tanıtım videosu](kucukvideo.mp4)
 
 ---
 
