@@ -6,6 +6,8 @@ function createWindow() {
     const win = new BrowserWindow({
         width: 1280,
         height: 950,
+        minWidth: 480,
+        minHeight: 420,
         frame: false,
         icon: path.join(__dirname, 'assets', 'icon.png'),
         backgroundColor: '#08080A',
