@@ -1,28 +1,17 @@
 @echo off
-:: Encoding fix
-chcp 65001 >nul
-title Enpai Dev Analiz - Launcher
+setlocal
+pushd "%~dp0" || exit /b 1
 
-echo ==========================================
-echo       ENPAI DEV ANALIZ BASLATILIYOR
-echo ==========================================
-echo.
-echo [1/2] Kontroller yapiliyor...
+call kurulum.bat --otomatik
+if errorlevel 1 goto hata
+call npm.cmd start
+if errorlevel 1 goto hata
 
-:: Check node_modules
-if not exist node_modules (
-    echo [!] Bagimliliklar eksik, kuruluyor...
-    call npm install
-)
+popd
+exit /b 0
 
-echo.
-echo [2/2] Uygulama aciliyor...
-:: Start Electron
-call npm start
-
-if %ERRORLEVEL% neq 0 (
-    echo.
-    echo [X] Bir hata olustu!
-    echo Lutfen node.js kurulu oldugundan emin olun.
-    pause
-)
+:hata
+echo [HATA] Enpai-Analiz baslatilamadi. Yukaridaki mesaji kontrol edin.
+popd
+pause
+exit /b 1

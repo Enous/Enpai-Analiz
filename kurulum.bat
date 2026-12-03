@@ -1,37 +1,39 @@
 @echo off
-chcp 65001 >nul
-title Enpai-Dev Analiz Kurulumu
-color 0B
+setlocal
+pushd "%~dp0" || exit /b 1
 
-echo =========================================
-echo Enpai-Dev Analiz - Gereksinim Kurulumu
-echo =========================================
-echo.
+where node.exe >nul 2>&1
+if errorlevel 1 goto npm_yok
+where npm.cmd >nul 2>&1
+if errorlevel 1 goto npm_yok
 
-:: Check if npm is installed
-where npm >nul 2>&1
-if %ERRORLEVEL% neq 0 (
-    echo [HATA] Node.js veya npm sisteminizde kurulu degil!
-    echo Lutfen https://nodejs.org adresinden Node.js'i indirin ve kurun.
-    echo.
-    pause
-    exit /b 1
-)
+if /i not "%~1"=="--otomatik" goto kur
+if not exist "node_modules\electron\path.txt" goto kur
+if not exist "node_modules\electron\dist\electron.exe" goto kur
+if not exist "node_modules\.bin\electron.cmd" goto kur
+node -e "require('fs-extra')" >nul 2>&1
+if not errorlevel 1 goto tamam
 
-echo [BiLGi] npm bulundu. Gerekli paketler (Electron, fs-extra vb.) kuruluyor...
-echo Lutfen bekleyin, bu islem internet hiziniza bagli olarak biraz surebilir...
-echo.
+:kur
+echo Enpai-Analiz paketleri kuruluyor...
+call npm.cmd install --no-audit --no-fund
+if errorlevel 1 goto hata
 
-call npm install
-
-if %ERRORLEVEL% equ 0 (
-    echo.
-    echo [BASARILI] Tum gereksinimler basariyla kuruldu!
-    echo Artik uygulamayi baslatmak icin 'run.bat' dosyasini calistirabilirsiniz.
-) else (
-    echo.
-    echo [HATA] Kurulum sirasinda bir sorun olustu. Lutfen internet baglantinizi veya hata kodunu kontrol edin.
-)
-
-echo.
+:tamam
+popd
+if /i "%~1"=="--otomatik" exit /b 0
+echo Kurulum tamamlandi. Uygulamayi run.bat ile acabilirsiniz.
 pause
+exit /b 0
+
+:npm_yok
+echo [HATA] Node.js ve npm bulunamadi. https://nodejs.org adresinden kurun.
+goto cikis_hata
+
+:hata
+echo [HATA] npm paketleri kurulamadi.
+
+:cikis_hata
+popd
+if /i not "%~1"=="--otomatik" pause
+exit /b 1

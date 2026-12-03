@@ -27,7 +27,7 @@ NASIL KULLANILIR?
 SIK SORULAN SORULAR (SSS)
 -------------------------
 S: Uygulamayi nasil calistiririm?
-C: 'run.bat' dosyasina cift tiklayarak baslatabilirsiniz. Ilk defa kuruyorsaniz once 'kurulum.bat' dosyasini calistirmalisiniz.
+C: 'run.bat' dosyasina cift tiklayarak baslatabilirsiniz. Ilk acilista eksik paketler otomatik kurulur. Elle kurulum veya onarim icin 'kurulum.bat' kullanabilirsiniz.
 
 S: Dosyalarim silinir mi?
 C: Hayir. Uygulama sadece tasima veya kopyalama islemi yapar, silme islemi gerceklestirmez.

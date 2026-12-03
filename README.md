@@ -38,7 +38,7 @@
 
 ## Kullanım
 
-Windows’ta ilk kurulum için `kurulum.bat`, açmak için `run.bat` dosyasını da kullanabilirsiniz. Node.js ve npm gerekir.
+Windows’ta **`run.bat`** dosyasına çift tıklayın. Node.js ve npm gerekir. Gerekli paketler ilk açılışta kurulur ve sonraki açılışlarda kullanılır. Paketleri elle kurmak veya onarmak için `kurulum.bat` dosyasını çalıştırabilirsiniz.
 
 1. **Kaynak → Seç** ile düzenleyeceğiniz klasörü seçin. Uygulama bu klasörün doğrudan içindeki dosyaları tarar.
 2. **Hedef → Seç** ile çıktı klasörünü seçin. Örneğin hedef Masaüstü ise PDF dosyaları `Masaüstü/Enpai-Dev Analiz/Belgeler` altına gider.
