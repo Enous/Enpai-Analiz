@@ -1,54 +1,29 @@
-# Açık Kaynak Analiz Uygulaması
+# Enpai-Analiz
 
-<p align="center">
-  <img src="assets/showcase.png" width="100%" alt="Showcase" />
-</p>
+[Türkçe](#türkçe) · [English](#english)
 
-**Enpai-Dev Analiz**, bilgisayardaki dağınık dosyaları (indirilenler, masaüstü vb.) tek tıkla toparlayan bir dosya düzenleyici. Kendi işimi kolaylaştırmak için yaptım, arayüzü sade ve kullanımı oldukça basit.
+![Enpai-Analiz arayüzü / Enpai-Analiz interface](assets/showcase.png)
 
-## ✨ Ne İşe Yarıyor?
+## Türkçe
 
-- 🌌 **Sade Tasarım:** Koyu renkli, göz yormayan basit bir arayüzü var. Arka planda da ufak bir kar efekti ekledim.
-- 📂 **Hızlı Düzenleme:** İstediğin klasörü seçiyorsun, içindeki dosyaları (oyun, kod, medya vb. diye) otomatik ayırıyor.
-- 🚀 **Taşıma ve Kopyalama:** Dosyaları ister tamamen başka bir yere taşıyabiliyor, istersen de sadece kopyalarını alabiliyorsun.
+Enpai-Analiz, seçtiğin klasörün doğrudan içindeki dosyaları türlerine göre ayıran bir Electron masaüstü uygulaması. İşleme başlamadan önce kategorileri görebilir, sonra dosyaları **kopyalayabilir** veya **taşıyabilirsin**. Hedefte aynı adlı bir dosya varsa onun üzerine yazılmaz.
 
-## 🚧 Nasıl Yaptım? (Geliştirme Aşamaları)
+**Windows:** Node.js ve npm kuruluysa `run.bat` dosyasını aç. Elle başlatmak için proje klasöründe `npm install`, ardından `npm start` çalıştır.
 
-1. İlk başta dosyaları taşımak için ufak bir **Python** scripti yazarak mantığı kurdum.
-2. Sadece terminalden kullanmak sıkıcı gelince bunu **Electron.js** ile masaüstü uygulamasına çevirdim.
-3. Arayüzü tasarlarken koyu renkler kullanıp arka plana hoşuma giden basit animasyonlar ekledim.
-4. Ön yüz ile arka planın sorunsuz haberleşmesi için IPC (Electron haberleşme kanalları) bağlantılarını kurdum.
-5. Kodları biraz daha toparlayıp açık kaynak olarak buraya yükledim.
+1. Kaynak ve hedef klasörleri seç.
+2. Kopyalama veya taşıma modunu seç. İlk denemede kopyalamak daha güvenli.
+3. **Dosyaları Analiz Et** ile önizlemeyi kontrol et, sonra **Onayla ve Başlat** düğmesine bas.
 
-## 🛠️ Kurulum
+[Kullanım kılavuzu](Kullanim_Kilavuzu.txt) · [Gereksinimler](Gereksinimler.txt) · [Tanıtım videosu](kucukvideo.mp4)
 
-1. Depoyu klonlayın:
-   ```bash
-   git clone https://github.com/Enous/Enpai-Analiz.git
-   ```
-2. Proje klasörüne girip bağımlılıkları kurun:
-   ```bash
-   cd Enpai-Analiz
-   npm install
-   ```
-3. Uygulamayı başlatın:
-   ```bash
-   npm start
-   ```
+## English
 
-## Kullanım
+Enpai-Analiz is an Electron desktop app that sorts the files directly inside a selected folder by type. Preview the categories before you choose to **copy** or **move** the files. Existing files with the same name in the destination are not overwritten.
 
-Windows’ta **`run.bat`** dosyasına çift tıklayın. Node.js ve npm gerekir. Gerekli paketler ilk açılışta kurulur ve sonraki açılışlarda kullanılır. Paketleri elle kurmak veya onarmak için `kurulum.bat` dosyasını çalıştırabilirsiniz.
+**Windows:** With Node.js and npm installed, open `run.bat`. To start manually, run `npm install` and then `npm start` from the project folder.
 
-1. **Kaynak → Seç** ile düzenleyeceğiniz klasörü seçin. Uygulama bu klasörün doğrudan içindeki dosyaları tarar.
-2. **Hedef → Seç** ile çıktı klasörünü seçin. Örneğin hedef Masaüstü ise PDF dosyaları `Masaüstü/Enpai-Dev Analiz/Belgeler` altına gider.
-3. **Kopyala** dosyaların birer kopyasını çıkarır. **Taşı** başarılı işlemlerde dosyaları kaynaktan hedefe alır.
-4. **Dosyaları Analiz Et** ile kategorileri görün, ardından **Onayla ve Başlat** düğmesine basın.
+1. Select the source and destination folders.
+2. Choose Copy or Move. Copy is safer for a first run.
+3. Preview the categories with **Dosyaları Analiz Et**, then confirm with **Onayla ve Başlat**.
 
-Hedefte aynı adlı bir dosya varsa mevcut dosya korunur. İşlem sonunda tamamlanan ve işlenemeyen dosyaların sayısı gösterilir.
-
-[Kullanım kılavuzu](Kullanim_Kilavuzu.txt) · [Gereksinimler](Gereksinimler.txt) · [Arayüz ekran görüntüsü](assets/showcase.png) · [Tanıtım videosu](kucukvideo.mp4)
-
----
-
-Developed with 💜 by [Enous](https://github.com/Enous)
+Built by [Enous](https://github.com/Enous).
